@@ -27,7 +27,7 @@ Cloud Run（app/ : Rails API + Puma）
 
 - Vue 3 + Viteでビルドした静的ファイルをCloudflare Pagesに配置
 - B+ツリーなどの描画はSVGを手書きし、描画ライブラリに依存しない
-- シミュレーションの状態はURLパラメータに持つ。共有URLで同じ状態を再現でき、サーバー側に保存を持たない
+- シミュレーションの状態はlocalStorageに自動保存し、再訪時に前回の続きから始められる。共有したいときだけURLパラメータに変換してコピーできる。サーバー側に保存を持たない
 - ページ表示時にAPIへ軽いpingを打ち、操作前にバックエンドを起こしておく
 
 ### app/ — Rails API（Cloud Run）
@@ -36,7 +36,7 @@ Cloud Run（app/ : Rails API + Puma）
 - B+ツリーの分割・合流などの計算はRails側で行い、各ステップをJSONで返す。フロントは描画に専念する
 - Dockerイメージ化してCloud Runにデプロイ。Pumaがコンテナ内で待ち受ける
 - CORSはCloudflare Pagesのドメインだけを許可する
-- ログイン機能は持たない。状態はURLパラメータで完結する
+- ログイン機能は持たない。状態はフロント側（localStorage／共有用URLパラメータ）で完結する
 
 ### infra/ — Terraform
 
